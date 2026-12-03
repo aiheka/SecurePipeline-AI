@@ -70,47 +70,48 @@ SecurePipeline/
 │   └── train_model.py               # Model training pipeline
 ├── .gitignore                       # Ignores .env, .venv/, node_modules/, caches
 └── README.md                        # Project documentation
+```
 
-⚡ Quick Start: Running the Project Locally
-1. Prerequisites
-Python 3.10+ (with virtual environment .venv at C:\Users\HP\Desktop\SecurePipeline)
+## ⚡ Quick Start: Running the Project Locally
 
-Node.js (v18+) and npm
+### 1. Prerequisites
+* Python 3.10+ (with virtual environment `.venv` at `C:\Users\HP\Desktop\SecurePipeline`)
+* Node.js (v18+) and npm
+* Git
+* A Gemini API key stored in a local `.env` file (never commit `.env` to GitHub)
 
-Git
+### 2. Start the FastAPI Backend (Terminal 1)
+From `C:\Users\HP\Desktop\SecurePipeline` with your virtual environment activated:
 
-A Gemini API key stored in a local .env file (never commit .env to GitHub)
-
-2. Start the FastAPI Backend (Terminal 1)
-From C:\Users\HP\Desktop\SecurePipeline with your virtual environment activated:
-
-PowerShell
+```powershell
 python -m uvicorn backend.main:app --reload
-Backend API: http://127.0.0.1:8000
+```
 
-Interactive API Docs (Swagger): http://127.0.0.1:8000/docs
+* **Backend API:** `http://127.0.0.1:8000`
+* **Interactive API Docs (Swagger):** `http://127.0.0`
 
-3. Start the React Frontend (Terminal 2)
-Open a second terminal in C:\Users\HP\Desktop\SecurePipeline\frontend:
+### 3. Start the React Frontend (Terminal 2)
+Open a second terminal in `C:\Users\HP\Desktop\SecurePipeline\frontend`:
 
-PowerShell
+```powershell
 npm run dev
-Dashboard URL: http://localhost:5173/
+```
 
-🚀 Live Demonstration Walkthrough (Viva / Review Script)
-Show the Project Structure: Open VS Code and walk through backend/, ml_engine/, and frontend/ so the separation between API, ML triage, and UI is clear.
+* **Dashboard URL:** `http://localhost:5173/`
 
-Explain Feature Engineering & XGBoost: Show ml_engine/feature_extractor.py and ml_engine/train_model.py to explain how features like entropy and file context help the XGBoost model (vuln_triage_xgb.json) prioritize findings.
+---
 
-Start Backend & Frontend: Run Uvicorn on port 8000 and Vite on port 5173, then open http://localhost:5173/.
+## 🎤 Live Demonstration Walkthrough (Viva / Review Script)
+1. **Show the Project Structure:** Open VS Code and walk through `backend/`, `ml_engine/`, and `frontend/` so the separation between API orchestration, ML scoring, and UI is clear.
+2. **Explain Feature Engineering & XGBoost:** Show `ml_engine/feature_extractor.py` and `ml_engine/train_model.py` to explain how findings are converted into numerical features and scored.
+3. **Start Backend & Frontend:** Run Uvicorn on port `8000` and Vite on port `5173`, then open `http://localhost:5173/`.
+4. **Demonstrate Triage & Remediation:** Walk through a sample finding in the dashboard, show how it is scored, and request remediation guidance.
+5. **Show GitHub & CI Workflow:** Open the GitHub repository (`https://github.com`) to show clean version control and automated checks.
 
-Demonstrate Triage & Remediation: Walk through a sample finding in the dashboard, show how it is scored, and request a remediation fix from backend/routes/remediate.py.
+---
 
-Show GitHub & CI Workflow: Open the GitHub repository (https://github.com/aiheka/SecurePipeline-AI) to show clean version control on main, .gitignore protecting secrets, README.md, and .github/workflows/security.yml.
-
-⚖️ Limitations & Future Work
-Local Environment Setup: Running both FastAPI and Vite locally requires two terminals and a valid Gemini API key in .env for live AI remediation responses.
-
-Model Scope: The XGBoost model is trained on structured finding features and sample training data; expanding the dataset and adding automated unit tests (tests/) will further improve generalization.
-
-Future Enhancements: Add automated pytest / unittest suites in CI, support multi-file repository uploads, and add authentication/role controls for team usage.
+## 🚧 Limitations & Future Work
+* **Local Environment Setup:** Running both FastAPI and Vite locally requires two terminals and a valid Gemini API key in `.env`.
+* **Model Scope:** The XGBoost model is trained on structured finding features and sample training data; expanding the dataset will improve generalization across diverse repositories.
+* **Future Enhancements:** Add automated `pytest` / `unittest` suites in CI, support multi-file repository uploads, and add Docker Compose for single-command deployment.
+*
